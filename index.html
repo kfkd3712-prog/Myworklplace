@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- My Workspace v1.6 · 2026-11-25 · Word(.docx)·Excel(.xlsx/.xls)·예전 PPT(.ppt) 미리보기 추가, PDF 새 탭 열기 -->
+<!-- My Workspace v1.8 · 2026-11-30 · Study·일상 프로젝트와 연결 자료 완전 삭제 (보관 목록 없앰) -->
 <html lang="ko"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1344,33 +1344,6 @@
     .report-opts label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
     .report-text { font-family: 'Malgun Gothic', monospace; font-size: 12.5px; line-height: 1.6; resize: vertical; }
 
-    /* Study card */
-    .study-card {
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-bottom: 28px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 300px;
-      gap: 24px;
-    }
-    .study-stats { display: flex; gap: 22px; margin: 10px 0 14px; flex-wrap: wrap; }
-    .study-stats div span { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); }
-    .study-stats div strong { font-family: var(--font-heading); font-size: 24px; font-weight: 800; }
-    .study-stats div strong small { font-size: 12px; color: var(--text-muted); margin-left: 2px; }
-    .heatmap { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 13px); grid-auto-columns: 13px; justify-content: start; gap: 3px; overflow-x: auto; padding-bottom: 4px; }
-    .hm-cell { width: 13px; height: 13px; border-radius: 3px; background: #f1f5f9; }
-    .hm-cell.l1 { background: #dbeafe; }
-    .hm-cell.l2 { background: #93c5fd; }
-    .hm-cell.l3 { background: #3b82f6; }
-    .hm-cell.l4 { background: #1e40af; }
-    .hm-cell.future { background: transparent; }
-    .hm-cell.today { outline: 2px solid var(--text-main); outline-offset: 1px; }
-    .hm-legend { display: flex; align-items: center; gap: 3px; font-size: 10.5px; color: var(--text-muted); margin-top: 6px; }
-    .hm-legend .hm-cell { width: 10px; height: 10px; }
-    .study-form { border-left: 1px solid #f1f5f9; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
-    .study-form h3 { font-family: var(--font-heading); font-size: 14px; font-weight: 800; }
 
     /* PPTX preview */
     .pptx-preview { width: 100%; max-height: 64vh; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 4px 0; }
@@ -1422,8 +1395,7 @@
     @media (max-width: 1024px) {
       .home-layout, .calendar-layout { grid-template-columns: 1fr; }
       .kpis-grid { grid-template-columns: repeat(2, 1fr); }
-      .today-brief, .an-grid, .study-card { grid-template-columns: 1fr; }
-      .study-form { border-left: none; padding-left: 0; border-top: 1px solid #f1f5f9; padding-top: 14px; }
+      .today-brief, .an-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 768px) {
       .sidebar {
@@ -1472,13 +1444,11 @@
       <li><a class="nav-item active" id="nav-home" onclick="navigateTo('dashboard', 'all')"><i class="fa-solid fa-house"></i> <span>홈</span></a></li>
       <li><a class="nav-item" id="nav-work" onclick="navigateTo('dashboard', 'work')"><i class="fa-solid fa-briefcase"></i> <span>업무 프로젝트</span></a></li>
       <li><a class="nav-item" id="nav-upload" onclick="navigateTo('docs')"><i class="fa-solid fa-folder-open"></i> <span>자료 보관함</span></a></li>
-      <li><a class="nav-item" id="nav-study" onclick="navigateTo('dashboard', 'study')"><i class="fa-solid fa-book-open"></i> <span>Study</span></a></li>
     </ul>
 
     <div class="nav-section">일정 · 확장</div>
     <ul class="nav-list">
       <li><a class="nav-item" id="nav-calendar" onclick="navigateTo('calendar')"><i class="fa-solid fa-calendar-days"></i> <span>캘린더</span></a></li>
-      <li><a class="nav-item" id="nav-life" onclick="navigateTo('dashboard', 'life')"><i class="fa-solid fa-sun"></i> <span>일상</span></a></li>
       <li><a class="nav-item" id="nav-analytics" onclick="navigateTo('analytics')"><i class="fa-solid fa-chart-pie"></i> <span>분석</span></a></li>
     </ul>
 
@@ -1576,9 +1546,6 @@
         <!-- Today Brief -->
         <section class="today-brief" id="todayBrief"></section>
 
-        <!-- Study Card (Study 분야에서만 표시) -->
-        <section id="studyCard"></section>
-
         <!-- 2-Columns Home Layout -->
         <div class="home-layout">
           <!-- Left: Project Area -->
@@ -1595,13 +1562,6 @@
               </div>
             </div>
 
-            <!-- Category Tabs -->
-            <div class="category-tabs" id="categoryTabs">
-              <button class="cat-btn selected" data-cat="all" onclick="filterCategory('all')">전체</button>
-              <button class="cat-btn" data-cat="work" onclick="filterCategory('work')">업무</button>
-              <button class="cat-btn" data-cat="study" onclick="filterCategory('study')">Study</button>
-              <button class="cat-btn" data-cat="life" onclick="filterCategory('life')">일상</button>
-            </div>
 
             <!-- Filter & Search Bar -->
             <div class="filter-bar">
@@ -1839,14 +1799,7 @@
         <label>프로젝트명</label>
         <input type="text" id="newProjTitle" class="form-control" placeholder="예: 2027 정부 과제 신청" onkeydown="if(event.key==='Enter') submitNewProject()">
       </div>
-      <div class="form-group">
-        <label>분야 (카테고리)</label>
-        <select id="newProjCategory" class="form-control">
-          <option value="work">업무 (연구기획/소재개발)</option>
-          <option value="study">Study (어학/자격증)</option>
-          <option value="life">일상</option>
-        </select>
-      </div>
+      <input type="hidden" id="newProjCategory" value="work">
       <div class="form-group">
         <label>소분류 / 태그</label>
         <input type="text" id="newProjSub" class="form-control" placeholder="예: 업무 · 연구기획">
@@ -2022,7 +1975,7 @@
     let calMode = 'month';        // 'month' | 'week'
 
     const REPEAT_LABELS = { '': '반복 안 함', daily: '매일', weekly: '매주', biweekly: '격주', monthly: '매월' };
-    const LOG_TAGS = ['회의/협의', '시험/분석', '보고/문서', '이슈/메모', '학습 기록'];
+    const LOG_TAGS = ['회의/협의', '시험/분석', '보고/문서', '이슈/메모'];
     const expandedChecklists = new Set();  // 체크리스트를 펼친 세부 일정 id
     let reportWeekStart = null;            // 주간 보고 기준 월요일 'YYYY-MM-DD'
 
@@ -2048,19 +2001,12 @@
           { text: '행사 참석', phase: '참석', offset: 0 },
           { text: '참석 결과 보고서 작성·공유', phase: '정리', offset: 3 }
         ]
-      },
-      {
-        id: 'tpl_cert', name: '자격증 시험 준비', category: 'study', subCategory: 'Study · 자격증',
-        steps: [
-          { text: '시험 접수', phase: '준비', offset: -45 },
-          { text: '학습 계획 수립·교재 준비', phase: '준비', offset: -42 },
-          { text: '1회독 완료', phase: '학습', offset: -21 },
-          { text: '기출·모의고사 풀이', phase: '학습', offset: -7 },
-          { text: '시험 응시', phase: '시험', offset: 0 }
-        ]
       }
     ];
     let templates = [];
+    const LEGACY_ARCHIVE_KEY = 'my_workspace_archived_projects';   // v1.7 보관 목록 (v1.8에서 삭제)
+    let removedNonWork = { projects: 0, docs: 0 };
+    let removedProjectIds = new Set();
 
     // Calendar State
     let calCursor = new Date();
@@ -2072,6 +2018,9 @@
       renderTodayDate();
       renderAll();
       runNotificationCheck();
+      if (removedNonWork.projects) {
+        setTimeout(() => showToast(`삭제 완료: Study·일상 프로젝트 ${removedNonWork.projects}개${removedNonWork.docs ? `, 연결 자료 ${removedNonWork.docs}건` : ''}`), 600);
+      }
       setInterval(() => {
         runNotificationCheck();
         renderTodayDate();
@@ -2129,6 +2078,27 @@
       if (!Array.isArray(standaloneEvents)) standaloneEvents = [];
       standaloneEvents = standaloneEvents.map(ev => normalizeScheduleItem(ev, 'ev'));
 
+      // v1.8: 업무 전용. Study·일상 프로젝트(v1.7 보관 목록 포함)는 완전히 삭제
+      removedProjectIds = new Set();
+      const nonWork = projects.filter(p => p.category && p.category !== 'work');
+      nonWork.forEach(p => removedProjectIds.add(p.id));
+      try {
+        const archived = JSON.parse(localStorage.getItem(LEGACY_ARCHIVE_KEY) || '[]');
+        if (Array.isArray(archived)) archived.forEach(p => { if (p && p.id) removedProjectIds.add(p.id); });
+        localStorage.removeItem(LEGACY_ARCHIVE_KEY);
+      } catch (e) {}
+      if (nonWork.length) {
+        projects = projects.filter(p => !p.category || p.category === 'work');
+      }
+      removedNonWork.projects += removedProjectIds.size;
+      projects.forEach(p => { p.category = 'work'; });
+      if (removedProjectIds.size) {
+        const gone = documents.filter(d => removedProjectIds.has(d.projectId));
+        gone.forEach(d => { try { deleteFileBlobFromDB(d.id); } catch (e) {} });
+        documents = documents.filter(d => !removedProjectIds.has(d.projectId));
+        removedNonWork.docs += gone.length;
+      }
+
       try {
         const storedTpl = localStorage.getItem(TEMPLATE_KEY);
         templates = storedTpl ? JSON.parse(storedTpl) : JSON.parse(JSON.stringify(DEFAULT_TEMPLATES));
@@ -2136,6 +2106,7 @@
         templates = JSON.parse(JSON.stringify(DEFAULT_TEMPLATES));
       }
       if (!Array.isArray(templates)) templates = [];
+      templates = templates.filter(t => t.id !== 'tpl_cert').map(t => ({ ...t, category: 'work' }));
 
       saveData();
     }
@@ -2464,7 +2435,6 @@
       renderAlertBanner();
       renderKPIs();
       renderTodayBrief();
-      renderStudyCard();
       renderProjects();
       renderDeadlines();
       renderRecentDocs();
@@ -2517,8 +2487,6 @@
 
         const navMap = {
           work: ['nav-work', '업무 프로젝트'],
-          study: ['nav-study', 'Study'],
-          life: ['nav-life', '일상'],
           all: ['nav-home', '홈']
         };
         const [navId, label] = navMap[targetCat] || navMap.all;
@@ -3198,8 +3166,7 @@
 
     // 9. CATEGORY FILTER & FAVORITE
     function filterCategory(cat) {
-      currentCategory = cat;
-      renderStudyCard();
+      currentCategory = (cat === 'work' || cat === 'all') ? cat : 'all';
       document.querySelectorAll('.cat-btn').forEach(tab => {
         if (tab.dataset.cat === cat) tab.classList.add('selected');
         else tab.classList.remove('selected');
@@ -3399,19 +3366,10 @@
         `;
       } else {
         tabBodyHtml = `
-          <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:12px;" class="form-grid-2">
-            <div class="form-group">
-              <label>프로젝트명</label>
-              <input type="text" id="editProjTitle" class="form-control" value="${escapeHtml(p.title || '')}">
-            </div>
-            <div class="form-group">
-              <label>분야 (카테고리)</label>
-              <select id="editProjCategory" class="form-control">
-                <option value="work" ${p.category === 'work' ? 'selected' : ''}>업무 (연구기획/소재개발)</option>
-                <option value="study" ${p.category === 'study' ? 'selected' : ''}>Study (어학/자격증)</option>
-                <option value="life" ${p.category === 'life' ? 'selected' : ''}>일상</option>
-              </select>
-            </div>
+          <div class="form-group">
+            <label>프로젝트명</label>
+            <input type="text" id="editProjTitle" class="form-control" value="${escapeHtml(p.title || '')}">
+            <input type="hidden" id="editProjCategory" value="work">
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;" class="form-grid-2">
             <div class="form-group">
@@ -3801,7 +3759,7 @@
       document.getElementById('newProjSub').value = '';
       document.getElementById('newProjDesc').value = '';
       document.getElementById('newProjDeadline').value = '';
-      document.getElementById('newProjCategory').value = typeof presetCategory === 'string' ? presetCategory : 'work';
+      document.getElementById('newProjCategory').value = 'work';
       populateTemplateSelect();
       document.getElementById('newProjectModal').showModal();
     }
@@ -3824,7 +3782,7 @@
         return;
       }
       if (!silent) {
-        if (tpl.category) document.getElementById('newProjCategory').value = tpl.category;
+        
         const subEl = document.getElementById('newProjSub');
         if (!subEl.value && tpl.subCategory) subEl.value = tpl.subCategory;
       }
@@ -3885,7 +3843,7 @@
         return;
       }
       const category = document.getElementById('newProjCategory').value;
-      const sub = document.getElementById('newProjSub').value.trim() || ({ work: '업무 · 신규', study: 'Study', life: '일상' }[category] || '업무 · 신규');
+      const sub = document.getElementById('newProjSub').value.trim() || '업무 · 신규';
       const desc = document.getElementById('newProjDesc').value.trim();
       const status = document.getElementById('newProjStatus').value;
       const deadline = document.getElementById('newProjDeadline').value;
@@ -4505,7 +4463,7 @@
           </div>`).join('');
 
       // 분야 × 상태 표
-      const cats = [['work', '업무'], ['study', 'Study'], ['life', '일상']];
+      const cats = [['work', '업무']];
       const statuses = ['예정', '진행 중', '보류', '완료'];
       const tableHtml = `
         <table class="an-table">
@@ -4535,16 +4493,6 @@
             <span class="pct">${n}건</span>
           </div>`).join('');
 
-      const hasStudy = projects.some(p => p.category === 'study');
-      const studyMap = hasStudy ? studyActivityMap() : {};
-      const studySt = hasStudy ? studyStats(studyMap) : null;
-      const studyHtml = hasStudy ? `
-        <div class="an-card" style="margin-bottom:18px;">
-          <h2>공부 기록</h2>
-          <p class="an-sub">Study 분야 · 최근 26주 · 연속 ${studySt.streak}일 · 최장 ${studySt.longest}일 · 이번 달 ${studySt.monthDays}일</p>
-          ${studyHeatmapHtml(studyMap, 26)}
-        </div>` : '';
-
       el.innerHTML = `
         <section class="kpis-grid">
           <div class="kpi-card blue"><span>이번 달 완료한 일정</span><strong>${doneByMonth[thisMonth]}</strong><small>세부 일정 + 일반 일정 + 반복 회차</small></div>
@@ -4571,7 +4519,7 @@
             ${progressHtml}
           </div>
           <div class="an-card">
-            <h2>분야별 프로젝트 현황</h2>
+            <h2>상태별 프로젝트 현황</h2>
             <p class="an-sub">상태별 프로젝트 수</p>
             ${tableHtml}
             <h2 style="margin-top:20px;">업무 로그 유형</h2>
@@ -4579,7 +4527,6 @@
             ${tagHtml}
           </div>
         </div>
-        ${studyHtml}
       `;
     }
 
@@ -5092,126 +5039,6 @@
       }
     }
 
-    // 13-6. STUDY RECORD (공부 기록·연속 일수·잔디)
-    function studyActivityMap() {
-      const map = {};
-      const add = (ds) => { if (ds) map[ds] = (map[ds] || 0) + 1; };
-      projects.filter(p => p.category === 'study').forEach(p => {
-        (p.logs || []).forEach(l => add(l.date));
-        (p.tasks || []).forEach(t => {
-          if (t.repeat) t.doneDates.forEach(add);
-          else if (t.done) add(t.doneAt ? toDateStr(new Date(t.doneAt)) : t.date);
-        });
-      });
-      return map;
-    }
-
-    function studyStats(map) {
-      const today = toDateStr(new Date());
-      let cur = map[today] ? today : addDaysStr(today, -1);
-      let streak = 0;
-      while (map[cur]) {
-        streak++;
-        cur = addDaysStr(cur, -1);
-      }
-      const days = Object.keys(map).sort();
-      let longest = 0;
-      let run = 0;
-      let prev = '';
-      days.forEach(d => {
-        run = prev && daysBetween(prev, d) === 1 ? run + 1 : 1;
-        longest = Math.max(longest, run);
-        prev = d;
-      });
-      const monthKey = today.slice(0, 7);
-      const monthDays = days.filter(d => d.startsWith(monthKey)).length;
-      return { streak, longest, monthDays, doneToday: !!map[today] };
-    }
-
-    function studyHeatmapHtml(map, weeks) {
-      const today = toDateStr(new Date());
-      const t = new Date(today + 'T00:00:00');
-      const start = addDaysStr(today, -t.getDay() - (weeks - 1) * 7);
-      const max = Math.max(1, ...Object.values(map));
-      let cells = '';
-      for (let i = 0; i < weeks * 7; i++) {
-        const ds = addDaysStr(start, i);
-        if (ds > today) {
-          cells += '<div class="hm-cell future"></div>';
-          continue;
-        }
-        const n = map[ds] || 0;
-        const lv = n === 0 ? '' : `l${Math.min(4, Math.ceil((n / max) * 4))}`;
-        cells += `<div class="hm-cell ${lv} ${ds === today ? 'today' : ''}" title="${ds} · ${n ? n + '건 기록' : '기록 없음'}"></div>`;
-      }
-      return `<div class="heatmap">${cells}</div>
-        <div class="hm-legend">적음 <div class="hm-cell"></div><div class="hm-cell l1"></div><div class="hm-cell l2"></div><div class="hm-cell l3"></div><div class="hm-cell l4"></div> 많음</div>`;
-    }
-
-    function renderStudyCard() {
-      const el = document.getElementById('studyCard');
-      if (!el) return;
-      if (currentCategory !== 'study') {
-        el.innerHTML = '';
-        return;
-      }
-      const studyProjects = projects.filter(p => p.category === 'study' && p.status !== '완료');
-      if (projects.filter(p => p.category === 'study').length === 0) {
-        el.innerHTML = `
-          <div class="study-card" style="display:block;">
-            <h2 style="font-family:var(--font-heading); font-size:16px; font-weight:800; margin-bottom:6px;"><i class="fa-solid fa-seedling" style="color:var(--accent-emerald);"></i> 공부 기록</h2>
-            <p style="font-size:12.5px; color:var(--text-sub); margin-bottom:12px;">Study 분야 프로젝트(예: 영어, 일본어, 자격증)를 만들면 날마다 공부한 기록이 잔디처럼 쌓이고 연속 일수가 표시됩니다.</p>
-            <button class="btn primary sm" onclick="openNewProjectModal('study')"><i class="fa-solid fa-plus"></i> Study 프로젝트 만들기</button>
-          </div>`;
-        return;
-      }
-      const map = studyActivityMap();
-      const st = studyStats(map);
-      el.innerHTML = `
-        <div class="study-card">
-          <div style="min-width:0;">
-            <h2 style="font-family:var(--font-heading); font-size:16px; font-weight:800;"><i class="fa-solid fa-seedling" style="color:var(--accent-emerald);"></i> 공부 기록</h2>
-            <div class="study-stats">
-              <div><span>연속 공부</span><strong style="color:var(--primary);">${st.streak}<small>일</small></strong></div>
-              <div><span>최장 연속</span><strong>${st.longest}<small>일</small></strong></div>
-              <div><span>이번 달 공부한 날</span><strong>${st.monthDays}<small>일</small></strong></div>
-              <div><span>오늘</span><strong style="font-size:15px; line-height:2; color:${st.doneToday ? 'var(--accent-emerald)' : 'var(--text-muted)'};">${st.doneToday ? '✔ 기록함' : '아직 없음'}</strong></div>
-            </div>
-            ${studyHeatmapHtml(map, 16)}
-            <p style="font-size:11px; color:var(--text-muted); margin-top:6px;">Study 프로젝트의 업무 로그와 완료한 일정(반복 회차 포함)이 기록으로 집계됩니다.</p>
-          </div>
-          <div class="study-form">
-            <h3>오늘 공부 기록하기</h3>
-            <select id="studyProjSelect" class="form-control">
-              ${(studyProjects.length ? studyProjects : projects.filter(p => p.category === 'study')).map(p => `<option value="${p.id}">${escapeHtml(p.title)}</option>`).join('')}
-            </select>
-            <div class="inline-row">
-              <input type="number" id="studyMinutes" class="form-control" style="width:90px;" min="0" step="10" placeholder="분">
-              <span class="mini-label">분</span>
-              <input type="date" id="studyDate" class="form-control" style="flex:1;" value="${toDateStr(new Date())}">
-            </div>
-            <input type="text" id="studyMemo" class="form-control" placeholder="메모 (예: 토익 RC Part5 30문제)" onkeydown="if(event.key==='Enter') addStudyRecord()">
-            <button class="btn primary sm" onclick="addStudyRecord()" style="justify-content:center;"><i class="fa-solid fa-check"></i> 기록 추가</button>
-          </div>
-        </div>`;
-    }
-
-    function addStudyRecord() {
-      const p = projects.find(pp => pp.id === document.getElementById('studyProjSelect').value);
-      if (!p) return;
-      const minutes = Number(document.getElementById('studyMinutes').value) || 0;
-      const memo = (document.getElementById('studyMemo').value || '').trim();
-      const date = document.getElementById('studyDate').value || toDateStr(new Date());
-      const content = [minutes ? `${minutes}분` : '', memo].filter(Boolean).join(' · ') || '공부 완료';
-      p.logs = p.logs || [];
-      p.logs.unshift({ id: genId('log'), date, tag: '학습 기록', content });
-      sortLogs(p);
-      touchProject(p);
-      saveData();
-      renderAll();
-      showToast(`'${p.title}'에 공부 기록을 추가했습니다.`);
-    }
-
     // 14. BACKUP EXPORT / IMPORT (JSON)
     const BACKUP_APP_ID = 'my-workspace';
     const BACKUP_FORMAT_VERSION = 1;
@@ -5355,6 +5182,7 @@
       documents = data.documents || [];
       standaloneEvents = data.events || [];
       if (Array.isArray(data.templates)) templates = data.templates;
+
       saveData();
 
       let restored = 0;
